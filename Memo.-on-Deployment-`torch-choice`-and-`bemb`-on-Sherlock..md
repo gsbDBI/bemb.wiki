@@ -1,4 +1,5 @@
 # Memo. on Deployment `torch-choice` and `bemb` on Sherlock.
+This tutorial guides you through steps of installing/deploying `torch-choice` and `bemb` on the Sherlock cluster. The Sherlock is a computing cluster exclusive to Stanford members, *you can skip this tutorial if you are using our package on your own machine*.
 
 **Notes**
 - For texts surrounded by angle brackets like `<SUNET ID>`, you should replace them with your own information.
