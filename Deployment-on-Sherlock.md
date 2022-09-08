@@ -116,7 +116,7 @@ bemb = LitBEMBFlex(
 bemb = bemb.to('cuda')
    
 # use the provided run helper to train the model.
-# we set batch size to be 5% of the data size, and train the model for 10 epochs.
-# there would be 20*10=200 gradient update steps in total.
+# we set batch size to be 5% of the data size, and train the model for 50 epochs.
+# there would be 20*50=1,000 gradient update steps in total.
 bemb = bemb.fit_model(dataset_list, batch_size=len(dataset) // 20, num_epochs=50)
 ```
