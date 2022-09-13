@@ -11,7 +11,10 @@ See [here](https://www.sherlock.stanford.edu/docs/software/list/) for a complete
 I have created a virtual environment on Sherlock, in the lab's shared directory. All you need to do is:
 1. `$ ml python/3.9.0` to load python3 on sherlock
 2. `$ source /oak/stanford/groups/athey/tianyudu/torch-env/bin/activate`
-then you are ready to go!
+You should see a `(torch-env)` in your terminal like in the screenshot below:
+<img width="900" alt="image" src="https://user-images.githubusercontent.com/22979098/190029576-a64ab450-7ecd-44dd-a846-e2a9dcdcf147.png">
+
+You are ready to go now!
 
 You can skip this if you chose to follow the deployment shortcut option, you need to repeat these two steps everytime you got a new computing node.
 
