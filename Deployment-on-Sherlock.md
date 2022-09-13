@@ -31,7 +31,7 @@ pip3.9 install tabulate --user
 pip3.9 install pytorch-lightning --user
 ```
 The last required dependency is `torch-scatter`, it's a bit tricky to install. The key is to have the version of `torch-scatter` matched your Pytorch version. For example, the `torch.__version__` above returns `'1.8.1+cu111'`, which means we are using PyTorch 1.8.1 with Nvidia driver version CUDA 11.1. The `--no-cache-dir` ensures we are downloading the correct version of package from Internet directly.
-Installing `torch-scatter` might take a while (specifically, the `Building wheel for torch-scatter (setup.py) ... /` step might take 5 to 10 minutes). You can find the list of supported versions [here](https://data.pyg.org/whl/).
+Installing `torch-scatter` might take a while (specifically, the `Building wheel for torch-scatter (setup.py) ... /` step might take 5 to 10 minutes). You can find the list of supported versions on their [gitub repo.](https://github.com/rusty1s/pytorch_scatter) and [here](https://data.pyg.org/whl/).
 Some warning/error messages might be shown during the installation process, but you are fine as long as you see the `Successfully installed torch-scatter-X.X.X` message at the very end.
 ```bash
 pip3.9 install torch-scatter -f https://data.pyg.org/whl/torch-1.8.1+cu111.html --user --no-cache-dir
