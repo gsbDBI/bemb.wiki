@@ -7,7 +7,16 @@ For commands starting with a `$` symbol, you should run it in the bash directly;
 
 See [here](https://www.sherlock.stanford.edu/docs/software/list/) for a complete list of modules provided by Sherlock. 
 
-# Deployment Procedure
+# Deployment Shortcut
+I have created a virtual environment on Sherlock, in the lab's shared directory. All you need to do is:
+1. `$ ml python/3.9.0` to load python3 on sherlock
+2. `$ source /oak/stanford/groups/athey/tianyudu/torch-env/bin/activate`
+then you are ready to go!
+
+You can skip this if you chose to follow the deployment shortcut option, you need to repeat these two steps everytime you got a new computing node.
+
+# Complete Deployment Procedure
+
 1. Request a computing node, preferably with a GPU.
 2. Load python 3 on sherlock by running`$ ml python/3.9.0` or a later version of `python` module provided by Sherlock listed [here](https://www.sherlock.stanford.edu/docs/software/list/).
 3. `$ cd /oak/stanford/groups/athey/` navigate to the lab's shared directory on OAK, make a subdirectory there by typing `$ mkdir <YOUR_NAME>`, for example, I have a directory there `/oak/stanford/groups/athey/tianyudu`.
@@ -24,14 +33,14 @@ See [here](https://www.sherlock.stanford.edu/docs/software/list/) for a complete
 11. Install the latest version of PyTorch using `pip` following the instruction [here](https://pytorch.org/get-started/locally/). You want to choose PyTorch build=stable, OS=Linux, Package=pip, Language=Python, Compute Platform to be the latest CUDA version.
 12. Open up a python terminal `$ python3`, and check the version of PyTorch installed by typing `>>> import torch; torch.__version__`, the example screenshot below indicates PyTorch version `1.12.1` with CUDA `11.6` has been installed (the dcemial is omitted).
 <img width="705" alt="image" src="https://user-images.githubusercontent.com/22979098/190028763-b46e2be5-8bf5-42a2-a41e-c1703d4a394b.png">
+
 13. Quit the python terminal to bash by typing `>>> quit()`.
 14. Install the `torch-scatter` following the instruction [here](https://github.com/rusty1s/pytorch_scatter) by typing `$ pip install torch-scatter -f https://data.pyg.org/whl/torch-1.12.1+cu116.html`, you should replace `1.12.1` and `cu116` with the version you seen in the previous step. Please note that there is decmal in PyTorch version (i.e., `1.12.1`) but **not** in the CUDA version (i.e., `116`).
 
 # Verify Installation
 You can run the following code snippet to verify the installation.
-1. Install ipython using `$ pip3 install ipython`
-2. Start an iPython terminal by typing `$ ipython3`, it is a fancy version of the tradition python terminal you got from typing `$ python`.
-3. Copy-paste the following code to the iPython terminal and see if it runs: 
+1. Start an python terminal by typing `$ python3`.
+2. Copy-paste the following code to the python terminal and see if it runs: 
 ```python
 import numpy as np
 import pandas as pd
@@ -103,7 +112,9 @@ bemb = bemb.fit_model(dataset_list, batch_size=len(dataset) // 20, num_epochs=50
 ```
 
 # Using the Environment After Completing Deployment
-1. 
+You don't need to go through these installation steps again next time! For the next time (e.g., after requesting a new computing node), all you need to do is
+1. Use `$ ml python/3.9.0` to load Python3 (or a later version you chose in Step 2 above.
+2. Activate the virtual environment you created, for example, `$ source activate /oak/stanford/groups/athey/tianyudu/torch-env/bin/activate`, then you are ready to go.
 
 # Troubleshooting
-You should use the `--no-cache` flags to download fresh copy from the Internet.
+1. After a failed `pip` installation (e.g., an incompatible version of the software was downloaded), you should use the `--no-cache` flags to download a fresh copy from the Internet in the next attempt. For example, you should use `pip3 install numpy --no-cache`.
