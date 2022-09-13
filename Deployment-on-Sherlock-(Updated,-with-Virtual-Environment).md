@@ -1,14 +1,17 @@
 # Introduction
 Since the Sherlock system doesn't provide the latest version of PyTorch, and the older version of PyTorch leads to compatibility issues if a newer version of PyTorch-lightning or torch-scatter is installed, we encourage users to install PyTorch following this guide instead of using the one provided by Sherlock.
 
-Limit disk space.
+Because Sherlock only provides 15GiB disk space to each user, we would need to install things to the lab's shared disk on `OAK`. We will be creating a Python virtual environment on `OAK` and installing packages there.
 
-For commands starting with a `$` symbol, you should run it in the bash directly (of course, delete the `$` symbol after copy-paste). For commands starting with `>>>`, you should run them in the python terminal, of course, remove `>>>` before running.
+For commands starting with a `$` symbol, you should run it in the bash directly; of course, delete the `$` symbol before running. For commands starting with `>>>` you should run them in the python terminal; of course, remove `>>>` before running.
 
 See [here](https://www.sherlock.stanford.edu/docs/software/list/) for a complete list of modules provided by Sherlock. 
+
 # Deployment Procedure
-1. `$ ml python/3.9.0` or a later version of `python` module provided [here](https://www.sherlock.stanford.edu/docs/software/list/)
-2. `$ cd
+1. Request a computing node.
+2. Load python 3 on sherlock by running`$ ml python/3.9.0` or a later version of `python` module provided by Sherlock listed [here](https://www.sherlock.stanford.edu/docs/software/list/).
+3. `$ cd /oak/stanford/groups/athey/` navigate to the lab's shared directory on OAK, make a subdirectory there by typing `$ mkdir <YOUR_NAME>`, for example, I have a directory there `/oak/stanford/groups/athey/tianyudu`.
+4. Navigate to the directory you just made, for example, `$ cd /oak/stanford/groups/athey/tianyudu` (replace `tianyudu` with the name of directory you just created).
 2. `$ python3 -m venv torch-env`
 3. `$ source ./torch-env/bin/activate`, you should see an additional `(torch-env)` in your terminal.
 3. `which pip3`
