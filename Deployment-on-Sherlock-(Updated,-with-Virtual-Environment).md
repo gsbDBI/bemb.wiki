@@ -8,15 +8,19 @@ For commands starting with a `$` symbol, you should run it in the bash directly;
 See [here](https://www.sherlock.stanford.edu/docs/software/list/) for a complete list of modules provided by Sherlock. 
 
 # Deployment Procedure
-1. Request a computing node.
+1. Request a computing node, preferably with a GPU.
 2. Load python 3 on sherlock by running`$ ml python/3.9.0` or a later version of `python` module provided by Sherlock listed [here](https://www.sherlock.stanford.edu/docs/software/list/).
 3. `$ cd /oak/stanford/groups/athey/` navigate to the lab's shared directory on OAK, make a subdirectory there by typing `$ mkdir <YOUR_NAME>`, for example, I have a directory there `/oak/stanford/groups/athey/tianyudu`.
 4. Navigate to the directory you just made, for example, `$ cd /oak/stanford/groups/athey/tianyudu` (replace `tianyudu` with the name of directory you just created).
-2. `$ python3 -m venv torch-env`
-3. `$ source ./torch-env/bin/activate`, you should see an additional `(torch-env)` in your terminal.
-3. `which pip3`
+5. Create a virtual environment called `torch-env` using `$ python3 -m venv torch-env`. This command should create a directory called `/oak/stanford/groups/athey/tianyudu/torch-env`.
+6. Activate the virtual environment by typing `$ source ./torch-env/bin/activate`, you should see an additional `(torch-env)` in your terminal. See the screenshot below, the `(torch-env)` is at the left end, it means you are now in the `torch-env` virtual environment.
+<img width="739" alt="image" src="https://user-images.githubusercontent.com/22979098/190027904-8ec4070a-d5de-4018-8905-1241a91bb6b0.png">
+7. Check `$ which pip3`, you should get something like `/oak/stanford/groups/athey/tianyudu/torch-env/bin/pip3`, we want to make sure that the `pip3` installer is the one in the virtual environment because we will be installing packages into the virtual environment.
 4. `pip3 install numpy termcolor scikit-learn pandas tabulate matplotlib seaborn pytorch-lightning` 
-1. Request a computing node instance with GPU.
+5. Install dependencies of our package by typing
+```bash
+$ pip3 install numpy termcolor scikit-learn pandas tabulate matplotlib seaborn pytorch-lightning --no-cache
+```
 2. Run `$ nvidia-smi` to check the CUDA version, the screenshot below is an example output with CUDA version 11.7.
 <img width="794" alt="image" src="https://user-images.githubusercontent.com/22979098/190024945-ee64f74c-f87c-45e7-add6-9c82a0d5c08c.png">
 
