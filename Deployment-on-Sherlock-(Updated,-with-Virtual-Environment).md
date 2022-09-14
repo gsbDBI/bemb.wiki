@@ -39,6 +39,9 @@ You can skip this if you chose to follow the deployment shortcut option, you nee
 
 13. Quit the python terminal to bash by typing `>>> quit()`.
 14. Install the `torch-scatter` following the instruction [here](https://github.com/rusty1s/pytorch_scatter) by typing `$ pip install torch-scatter -f https://data.pyg.org/whl/torch-1.12.1+cu116.html`, you should replace `1.12.1` and `cu116` with the version you seen in the previous step. Please note that there is decmal in PyTorch version (i.e., `1.12.1`) but **not** in the CUDA version (i.e., `116`).
+15. Lastly, install Torch-Choice and BEMB: `$ pip3 install torch-choice` and `$ pip3 install bemb`.
+
+You are ready to run BEMB on sherlock!
 
 # Verify Installation
 You can run the following code snippet to verify the installation.
