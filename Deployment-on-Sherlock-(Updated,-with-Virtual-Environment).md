@@ -29,17 +29,16 @@ You can skip this if you chose to follow the deployment shortcut option, you nee
 <img width="739" alt="image" src="https://user-images.githubusercontent.com/22979098/190027904-8ec4070a-d5de-4018-8905-1241a91bb6b0.png">
 
 7. Check `$ which pip3`, you should get something like `/oak/stanford/groups/athey/tianyudu/torch-env/bin/pip3`, we want to make sure that the `pip3` installer is the one in the virtual environment because we will be installing packages into the virtual environment.
-8. `pip3 install numpy termcolor scikit-learn pandas tabulate matplotlib seaborn pytorch-lightning` 
-9. Install dependencies of our package by typing `$ pip3 install numpy termcolor scikit-learn pandas tabulate matplotlib seaborn pytorch-lightning --no-cache`.
-10. Run `$ nvidia-smi` to check the CUDA version, the screenshot below is an example output with CUDA version 11.7.
+8. Run `$ nvidia-smi` to check the CUDA version, the screenshot below is an example output with CUDA version 11.7.
 <img width="794" alt="image" src="https://user-images.githubusercontent.com/22979098/190024945-ee64f74c-f87c-45e7-add6-9c82a0d5c08c.png">
-11. Install the latest version of PyTorch using `pip` following the instruction [here](https://pytorch.org/get-started/locally/). You want to choose PyTorch build=stable, OS=Linux, Package=pip, Language=Python, Compute Platform to be the latest CUDA version.
-12. Open up a python terminal `$ python3`, and check the version of PyTorch installed by typing `>>> import torch; torch.__version__`, the example screenshot below indicates PyTorch version `1.12.1` with CUDA `11.6` has been installed (the dcemial is omitted).
+9. Install the latest version of PyTorch using `pip` following the instruction [here](https://pytorch.org/get-started/locally/). You want to choose PyTorch build=stable, OS=Linux, Package=pip, Language=Python, Compute Platform to be the latest CUDA version.
+10. Open up a python terminal `$ python3`, and check the version of PyTorch installed by typing `>>> import torch; torch.__version__`, the example screenshot below indicates PyTorch version `1.12.1` with CUDA `11.6` has been installed (the dcemial is omitted).
 <img width="705" alt="image" src="https://user-images.githubusercontent.com/22979098/190028763-b46e2be5-8bf5-42a2-a41e-c1703d4a394b.png">
 
-13. Quit the python terminal to bash by typing `>>> quit()`.
-14. Install the `torch-scatter` following the instruction [here](https://github.com/rusty1s/pytorch_scatter) by typing `$ pip install torch-scatter -f https://data.pyg.org/whl/torch-1.12.1+cu116.html`, you should replace `1.12.1` and `cu116` with the version you seen in the previous step. Please note that there is decmal in PyTorch version (i.e., `1.12.1`) but **not** in the CUDA version (i.e., `116`).
-15. Lastly, install Torch-Choice and BEMB: `$ pip3 install torch-choice` and `$ pip3 install bemb`.
+11. Quit the python terminal to bash by typing `>>> quit()`.
+12. Install the `torch-scatter` following the instruction [here](https://github.com/rusty1s/pytorch_scatter) by typing `$ pip install torch-scatter -f https://data.pyg.org/whl/torch-1.12.1+cu116.html`, you should replace `1.12.1` and `cu116` with the version you seen in the previous step. Please note that there is decmal in PyTorch version (i.e., `1.12.1`) but **not** in the CUDA version (i.e., `116`).
+13. Install other dependencies of our package by typing `$ pip3 install numpy termcolor scikit-learn pandas tabulate matplotlib seaborn pytorch-lightning --no-cache`.
+14. Lastly, install Torch-Choice and BEMB: `$ pip3 install torch-choice` and `$ pip3 install bemb`.
 
 You are ready to run BEMB on sherlock!
 
